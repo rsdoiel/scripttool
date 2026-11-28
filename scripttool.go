@@ -38,8 +38,6 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
-	"os"
-	"path"
 	"regexp"
 	"sort"
 	"strings"
@@ -58,58 +56,75 @@ var (
 	reConcat = regexp.MustCompile(`&|,| AND `)
 )
 
-// FdxToFadeIn converts an input buffer from .fdx to FadeIn file
-func FdxToFadeIn(in io.Reader, outputFName string) error {
-	src, err := ioutil.ReadAll(in)
+/** writeFadeIn writes OSF XML as a FadeIn file: a zip archive holding one
+ * entry, document.xml, which is the only name FadeIn (and FadeInTo*) read.
+ *
+ * Parameters:
+ *   outputFName (string) — the .fadein file to create
+ *   src ([]byte) — the OSF document, e.g. from OpenScreenplay.ToXML()
+ *
+ * Returns:
+ *   error — from building the archive or writing the file
+ *
+ * Example:
+ *   err := writeFadeIn("screenplay.fadein", src)
+ */
+func writeFadeIn(outputFName string, src []byte) error {
+	buf := new(bytes.Buffer)
+	w := zip.NewWriter(buf)
+	f, err := w.Create("document.xml")
 	if err != nil {
 		return err
 	}
-	document, err := fdx.Parse(src)
-	if err != nil {
+	if _, err := f.Write(src); err != nil {
 		return err
-	}
-	// Convert fdx file to fountain
-	screenplay, err := fountain.Parse([]byte(document.String()))
-	if err != nil {
-		return err
-	}
-	// Convert fountain to OSF 2.0
-	osfDoc := osf.NewOpenScreenplay20()
-	document.FromFountain(screenplay)
-	src, err = osfDoc.ToXML()
-	if err != nil {
-		return err
-	}
-
-	// Write Zip of OSF 2.0 to produce FadeIn file
-	outExt := path.Ext(outputFName)
-	outOSFName := strings.TrimSuffix(outputFName, outExt) + ".osf"
-	out, err := os.Create(outputFName)
-	if err != nil {
-		return err
-	}
-	defer out.Close()
-	w := zip.NewWriter(out)
-	var files = []struct {
-		Name string
-		Body []byte
-	}{
-		{outOSFName, src},
-	}
-	for _, file := range files {
-		f, err := w.Create(file.Name)
-		if err != nil {
-			return err
-		}
-		_, err = f.Write(file.Body)
-		if err != nil {
-			return err
-		}
 	}
 	if err := w.Close(); err != nil {
 		return err
 	}
-	return nil
+	return ioutil.WriteFile(outputFName, buf.Bytes(), 0664)
+}
+
+/** fdxToOSF parses Final Draft XML and returns it as an OSF document, by way
+ * of Fountain as the other conversions do.
+ *
+ * Parameters:
+ *   in (io.Reader) — the .fdx source
+ *
+ * Returns:
+ *   *osf.OpenScreenplay — the converted document
+ *   error — from reading or parsing
+ *
+ * Example:
+ *   doc, err := fdxToOSF(strings.NewReader(fdxSrc))
+ */
+func fdxToOSF(in io.Reader) (*osf.OpenScreenplay, error) {
+	src, err := ioutil.ReadAll(in)
+	if err != nil {
+		return nil, err
+	}
+	document, err := fdx.Parse(src)
+	if err != nil {
+		return nil, err
+	}
+	screenplay, err := fountain.Parse([]byte(document.String()))
+	if err != nil {
+		return nil, err
+	}
+	return fountainToOSF(screenplay), nil
+}
+
+// FdxToFadeIn converts an input buffer from .fdx to FadeIn file
+func FdxToFadeIn(in io.Reader, outputFName string) error {
+	osfDoc, err := fdxToOSF(in)
+	if err != nil {
+		return err
+	}
+	src, err := osfDoc.ToXML()
+	if err != nil {
+		return err
+	}
+	return writeFadeIn(outputFName, src)
 }
 
 // FdxToFountain converts an input buffer from .fdx to a .fountain format.
@@ -166,23 +181,11 @@ func FdxToYAML(in io.Reader, out io.Writer) error {
 
 // FdxToOSF concerts an input buffer from .fdx to Open Screenplay Format 2.0
 func FdxToOSF(in io.Reader, out io.Writer) error {
-	src, err := ioutil.ReadAll(in)
+	osfDoc, err := fdxToOSF(in)
 	if err != nil {
 		return err
 	}
-	document, err := fdx.Parse(src)
-	if err != nil {
-		return err
-	}
-	// Convert fdx file to fountain
-	screenplay, err := fountain.Parse([]byte(document.String()))
-	if err != nil {
-		return err
-	}
-	// Convert fountain to OSF 2.0
-	osfDoc := osf.NewOpenScreenplay20()
-	document.FromFountain(screenplay)
-	src, err = osfDoc.ToXML()
+	src, err := osfDoc.ToXML()
 	if err != nil {
 		return err
 	}
@@ -204,36 +207,7 @@ func OSFToFadeIn(in io.Reader, outputFName string) error {
 	if err != nil {
 		return err
 	}
-
-	// Write Zip of OSF 2.0 to produce FadeIn file
-	outExt := path.Ext(outputFName)
-	outOSFName := strings.TrimSuffix(outputFName, outExt) + ".osf"
-	out, err := os.Create(outputFName)
-	if err != nil {
-		return err
-	}
-	defer out.Close()
-	w := zip.NewWriter(out)
-	var files = []struct {
-		Name string
-		Body []byte
-	}{
-		{outOSFName, src},
-	}
-	for _, file := range files {
-		f, err := w.Create(file.Name)
-		if err != nil {
-			return err
-		}
-		_, err = f.Write(file.Body)
-		if err != nil {
-			return err
-		}
-	}
-	if err := w.Close(); err != nil {
-		return err
-	}
-	return nil
+	return writeFadeIn(outputFName, src)
 }
 
 // OSFToFdx converts the input buffer from .osf to .fdx format.
@@ -564,24 +538,7 @@ func FountainToFadeIn(in io.Reader, outFName string) error {
 	if err != nil {
 		return err
 	}
-	buf := new(bytes.Buffer)
-	w := zip.NewWriter(buf)
-	f, err := w.Create("document.xml")
-	if err != nil {
-		return err
-	}
-	_, err = f.Write(src)
-	if err != nil {
-		return err
-	}
-	w.Close()
-	//NOTE: How do we set the Zipfile's name by write our
-	// buf out to disc.
-	err = ioutil.WriteFile(outFName, buf.Bytes(), 0664)
-	if err != nil {
-		return err
-	}
-	return nil
+	return writeFadeIn(outFName, src)
 }
 
 func inList(list []string, target string) bool {

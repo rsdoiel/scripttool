@@ -43,10 +43,11 @@ import (
 // Below are conversions to other formats (e.g. .osf/.fadein, and .fdx)
 //
 
-// fountainToOSF takes a Fountain struct and returns a osf.OpenScreenplay struct
+// fountainToOSF takes a Fountain struct and returns a osf.OpenScreenplay struct.
+// NewOpenScreenplay20 sets type="Open Screenplay Format document" and
+// version="20": FadeIn refuses a document whose type is empty.
 func fountainToOSF(document *fountain.Fountain) *osf.OpenScreenplay {
-	screenplay := new(osf.OpenScreenplay)
-	screenplay.Version = "2.0"
+	screenplay := osf.NewOpenScreenplay20()
 	screenplay.FromFountain(document)
 	return screenplay
 }
