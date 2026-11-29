@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>scripttool</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="scripttool-examples.7.md">
+</head>
+<body>
+<a href="#main-content" class="visually-hidden">skip to main content</a>
+<nav>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
+    <li><a href="INSTALL.html">INSTALL</a></li>
+    <li><a href="user_manual.html">User Manual</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://github.com/rsdoiel/scripttool">Code Repository</a></li>
+</ul>
+</nav>
+<section id="main-content">
+<h1 id="name">NAME</h1>
+<p>scripttool-examples - worked examples</p>
+<h1 id="examples">EXAMPLES</h1>
+<p>Convert screenplay.fdx to screenplay.fountain, two ways.</p>
+<pre class="shell"><code>    scripttool fdx2fountain screenplay.fdx screenplay.fountain
+    scripttool fdx2fountain -i screenplay.fdx -o screenplay.fountain</code></pre>
+<p>Read standard input and write standard output.</p>
+<pre class="shell"><code>    cat screenplay.fountain | scripttool fountain2fdx &gt;screenplay.fdx</code></pre>
+<p>List the characters in order of appearance, then alphabetically.</p>
+<pre class="shell"><code>    scripttool characters screenplay.fountain
+    scripttool characters -alpha screenplay.fountain</code></pre>
+</section>
+<footer>
+<p>scripttool. This page is also published as <a href="scripttool-examples.7.md">Markdown</a>.</p>
+</footer>
+</body>
+</html>

@@ -6,22 +6,22 @@
   "codeRepository": "https://github.com/rsdoiel/scripttool",
   "issueTracker": "https://github.com/rsdoiel/scripttool/issues",
   "license": "https://www.gnu.org/licenses/agpl-3.0.txt",
-  "version": "0.0.11",
+  "version": "0.0.14",
   "developmentStatus": "active",
-  "releaseNotes": "Requires fountain v1.0.3; the go directive is now 1.26.4. Fountain scene numbers and boneyards are parsed by that release. fdx and osf are still required at v1.0.2 and v0.0.7, so the FDX scene Number attribute (fdx v1.0.4) arrives when go.mod requires the new fdx.",
+  "releaseNotes": "fdx2osf and fdx2fadein no longer write an empty document, and Fade In 5.0.15 opens the .fadein files scripttool writes (pull request #5); requires osf v0.0.10, fountain v1.0.4 and fdx v1.0.5. The command follows the workspace exit codes (2 usage, 65 data, 66 no input, 73 cannot create, 74 io, 77 no permission) instead of exiting 1 for every failure, and writes its output only after the conversion succeeds. The help text starts with YAML front matter, the documentation website is published for the Markdown web (index.md, /.well-known/toc.opml, a Markdown alternate link on each page), release.bash and release.ps1 resume an interrupted draft release, and the BSD source headers are replaced with the AGPL notice. Go 1.27.4 is the minimum version.",
   "dateCreated": "2017-12-18",
-  "dateModified": "2026-10-20",
-  "datePublished": "2026-10-20",
+  "dateModified": "2026-11-28",
+  "datePublished": "2026-11-28",
   "copyrightYear": 2017,
   "copyrightHolder": "R. S. Doiel",
   "programmingLanguage": [
-    "Go >= 1.26.4"
+    "Go >= 1.27.4"
   ],
   "softwareRequirements": [
-    "Go >= 1.26.4",
-    "github.com/rsdoiel/fountain >= 1.0.3",
-    "github.com/rsdoiel/fdx >= 1.0.2",
-    "github.com/rsdoiel/osf >= 0.0.7"
+    "Go >= 1.27.4",
+    "github.com/rsdoiel/fountain >= 1.0.4",
+    "github.com/rsdoiel/fdx >= 1.0.5",
+    "github.com/rsdoiel/osf >= 0.0.10"
   ],
   "softwareSuggestions": [
     "CMTools >= 0.0.45b",

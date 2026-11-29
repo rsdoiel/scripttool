@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+	<head>
+		<title>scripttool</title>
+		<dateModified>Sat, 28 Nov 2026 17:04:12 -0800</dateModified>
+	</head>
+	<body>
+		<outline text="Pages">
+			<outline text="scripttool" url="https://rsdoiel.github.io/scripttool/index.md"></outline>
+			<outline text="scripttool user manual" url="https://rsdoiel.github.io/scripttool/user_manual.md"></outline>
+			<outline text="scripttool(1)" url="https://rsdoiel.github.io/scripttool/scripttool.1.md"></outline>
+			<outline text="scripttool-fadein(7)" url="https://rsdoiel.github.io/scripttool/scripttool-fadein.7.md"></outline>
+			<outline text="scripttool-fdx(7)" url="https://rsdoiel.github.io/scripttool/scripttool-fdx.7.md"></outline>
+			<outline text="scripttool-osf(7)" url="https://rsdoiel.github.io/scripttool/scripttool-osf.7.md"></outline>
+			<outline text="scripttool-fountain(7)" url="https://rsdoiel.github.io/scripttool/scripttool-fountain.7.md"></outline>
+			<outline text="scripttool-characters(7)" url="https://rsdoiel.github.io/scripttool/scripttool-characters.7.md"></outline>
+			<outline text="scripttool-options(7)" url="https://rsdoiel.github.io/scripttool/scripttool-options.7.md"></outline>
+			<outline text="scripttool-examples(7)" url="https://rsdoiel.github.io/scripttool/scripttool-examples.7.md"></outline>
+			<outline text="About the test data" url="https://rsdoiel.github.io/scripttool/testdata.md"></outline>
+			<outline text="scripttool releases" url="https://rsdoiel.github.io/scripttool/release-notes.md"></outline>
+			<outline text="Installation for development of scripttool" url="https://rsdoiel.github.io/scripttool/INSTALL.md"></outline>
+			<outline text="Installing an unsigned executable on macOS" url="https://rsdoiel.github.io/scripttool/INSTALL_NOTES_macOS.md"></outline>
+			<outline text="Installing an unsigned executable on Windows" url="https://rsdoiel.github.io/scripttool/INSTALL_NOTES_Windows.md"></outline>
+			<outline text="Changes" url="https://rsdoiel.github.io/scripttool/CHANGES.md"></outline>
+			<outline text="About scripttool" url="https://rsdoiel.github.io/scripttool/about.md"></outline>
+		</outline>
+	</body>
+</opml>

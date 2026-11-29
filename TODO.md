@@ -68,3 +68,13 @@ Reference Links
 + [Screenbox HTML and CSS](https://johnaugust.com/2004/screenbox) is some CSS for marking up HTML classes hand presenting a script section in an HTML page
 + [scrippets Wordpress Plugin](https://wordpress.org/plugins/wp-scrippets/), scrippets.org website appears gone.
 
+
+## Modernization (2026-11-16)
+
+To match the workspace standard (knowledge and opml are the models; Go 1.27.3 across repositories). Do one repository at a time; run the tests and `make -n release` after each step.
+
+- [x] Makefile: add `check-go-version` (go.mod, codemeta.json and the Go in use agree); `check-release` calls it.
+- [x] Drop the armv7l target and 32-bit Pi wording (dropped 2026-10-27).
+- [x] Remove `snap/`; the curl installer is the install route.
+- [x] release.ps1: take knowledge's (existing-draft check, checksums).
+- [x] DR-0003 exit codes (2, 65, 66, 73, 74, 77) with `ExitError` and `ExitCode`, the output created only after the conversion succeeds, an unknown verb or a missing FadeIn name is a usage error (`fadein2yaml` with no input no longer succeeds silently), `-h`, `-l` and `-v` spellings, messages led by the program name; tested through the built binary (`cmd/scripttool/main_test.go`). Unreleased.

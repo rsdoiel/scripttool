@@ -1,9 +1,13 @@
 package scripttool
 
 const (
-	HelpText = `% scripttool(1) scripttool user manual
-% R. S. Doiel
-% Augest 4, 2022
+	HelpText = `---
+title: scripttool
+section: 1
+header: user manual
+footer: "scripttool {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -41,6 +45,9 @@ fadein2json
 fadein2osf
 : Convert a FadeIn file to Open Screenplay Format 2.0
 
+fadein2yaml
+: Convert a FadeIn file to YAML format
+
 ## Convert Final Draft XML
 
 fdx2fadein
@@ -51,6 +58,9 @@ fdx2fountain
 
 fdx2json
 : Convert from Final Draft XML ("*.fdx" files) to JSON
+
+fdx2yaml
+: Convert from Final Draft XML ("*.fdx" files) to YAML
 
 fdx2osf
 : Convert from Final Draft XML ("*.fdx" files) to Open Screenplay Format 2.0
@@ -69,6 +79,9 @@ osf2fountain
 osf2json
 : Convert from Open Screenplay Format 2.0 to JSON
 
+osf2yaml
+: Convert from Open Screenplay Format 2.0 to YAML
+
 ## Convert Fountain fomat
 
 fountain2fadein
@@ -80,8 +93,17 @@ fountain2fdx
 fountain2json
 : Convert a Fountain screenplay formatted file to JSON
 
+fountain2yaml
+: Convert a Fountain screenplay formatted file to YAML
+
 fountain2osf
 : Convert a Fountain screenplay formatted file to Open Screenplay Format 2.0 
+
+fountain2fountain
+: Parse a Fountain screenplay and write it back out as Fountain
+
+fountain2html
+: Render a Fountain screenplay as Fountain scrippets HTML
 
 fountainfmt
 : Pretty print a fountain screenplay format
@@ -91,17 +113,22 @@ characters
 
 
 
+# HELP TOPICS
+
+_scripttool help_ prints this manual. _scripttool help index_ lists the help
+topics and _scripttool help TOPIC_ prints one of them.
+
 # OPTIONS
 
 Below are a set of options available.
 
--help
+-h, -help
 : display help
 
--license
+-l, -license
 : display license
 
--version
+-v, -version
 : display version number
 
 # VERB OPTIONS
@@ -139,6 +166,31 @@ Below are a set of options available.
 -alpha
 : sort characters alphabetically instead of appearence order
 
+
+# EXIT STATUS
+
+0
+: success
+
+2
+: bad command line: an unknown option or verb, a surplus argument, a missing FadeIn file name
+
+65
+: the input cannot be read as the format the verb expects
+
+66
+: an input file does not exist
+
+73
+: the output file cannot be created
+
+74
+: reading or writing failed part way
+
+77
+: the operating system refused access to a file
+
+The output file is created only after the conversion has succeeded.
 
 # EXAMPLES
 

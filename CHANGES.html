@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>scripttool</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="CHANGES.md">
+</head>
+<body>
+<a href="#main-content" class="visually-hidden">skip to main content</a>
+<nav>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
+    <li><a href="INSTALL.html">INSTALL</a></li>
+    <li><a href="user_manual.html">User Manual</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://github.com/rsdoiel/scripttool">Code Repository</a></li>
+</ul>
+</nav>
+<section id="main-content">
+<h1 id="changes">Changes</h1>
+<p>Begun with v0.0.14; earlier releases are in
+<code>release-notes.md</code> and the <code>releaseNotes</code> of their
+tags in <code>codemeta.json</code>.</p>
+<h2 id="v0.0.14-2026-11-28">v0.0.14 — 2026-11-28</h2>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The documentation website is published for the Markdown
+web</strong>, as opml, cmarkfind and cmarkbrowser are.
+<code>website.mak</code> lists the pages by name
+(<code>PAGE_ORDER</code>) and builds an HTML page beside each Markdown
+page with a
+<code>&lt;link rel="alternate" type="text/markdown"&gt;</code> to its
+Markdown, <code>index.md</code> (a copy of <code>README.md</code>, the
+page a BonBon browser asks for) and <code>/.well-known/toc.opml</code>,
+written by the new <code>toc.bash</code>; <code>.nojekyll</code> keeps
+GitHub Pages from hiding it. The manual page, the seven help topic pages
+and the install notes start with YAML front matter so each has a
+distinct title in the table of contents (<code>scripttool(1)</code>,
+<code>scripttool-fdx(7)</code>), and the help text starts with the same
+YAML (it started with a pandoc <code>%</code> title block that a
+CommonMark reader shows as text); <code>-help</code> and
+<code>help TOPIC</code> output change accordingly.
+<code>links-to-html.lua</code> rewrites only links to the site’s own
+pages. <code>user_manual.md</code> was titled “fountain user manual” and
+linked to <code>index.md</code>. <code>site_test.go</code> keeps it
+so.</li>
+<li>Go 1.27.4 is the minimum version (was 1.27.3): the release is built
+with 1.27.4, and <code>check-go-version</code> requires the minimum to
+be the highest Go the release is built with.</li>
+<li><strong><code>fdx2osf</code> and <code>fdx2fadein</code> no longer
+write an empty document</strong> (pull request #5, Dimitris Apostolou).
+<code>FdxToOSF</code> and <code>FdxToFadeIn</code> built the OSF
+document and then called <code>FromFountain</code> on the fdx document
+instead of on it. Both now go through <code>fountainToOSF</code>, like
+<code>fountain2osf</code>.</li>
+<li><strong>Fade In 5.0.15 opens the <code>.fadein</code> files
+scripttool writes.</strong> It refused them (“The file may be of an
+incorrect or unknown type”) for two reasons: <code>fountainToOSF</code>
+left the document type empty (it now starts from
+<code>osf.NewOpenScreenplay20()</code>), and the zip entry was named
+after the output file, where Fade In reads only
+<code>document.xml</code> (all three writers now share
+<code>writeFadeIn</code>, which writes the one <code>document.xml</code>
+entry). New tests cover <code>fdx2osf</code>, <code>fdx2fadein</code>,
+<code>fountain2fadein</code> and <code>osf2fadein</code>.</li>
+<li><strong>Requires osf v0.0.10, fountain v1.0.4 and fdx
+v1.0.5</strong> (were v0.0.9, v1.0.3 and v1.0.4).</li>
+<li><strong>The command follows the workspace command line
+conventions.</strong> Exit codes: 2 for a bad command line (an unknown
+verb, a missing FadeIn name, a surplus argument), 65 for input that is
+not the expected format, 66 for a missing input, 73 for an output that
+cannot be created, 74 for a read or write failure, 77 for a permission
+refusal. Before, every failure exited 1, and <code>fadein2yaml</code>
+with no input succeeded silently. The output file is created only after
+the conversion succeeds. <code>-h</code>, <code>-l</code> and
+<code>-v</code> join the long spellings; errors are one line on standard
+error led by the program name. A script that tested for exit status 1
+must test for non-zero. Tested through the built binary in
+<code>cmd/scripttool/main_test.go</code>.</li>
+<li><strong>Release tooling.</strong> The Makefile gained
+<code>check-go-version</code> and a clean, pushed-commit check before a
+release; the armv7l target, <code>snap/</code> and the Snap Store badge
+are gone; the generated <code>man/</code> directory is no longer
+tracked; <code>release.bash</code> and <code>release.ps1</code> resume
+an interrupted draft release. <code>release.ps1</code> has not been
+run.</li>
+<li><strong>The licence is the GNU Affero General Public License,
+version 3 or (at your option) any later version, throughout.</strong>
+The headers of <code>scripttool.go</code>, <code>convertions.go</code>,
+<code>scripttool_test.go</code> and <code>cmd/scripttool/main.go</code>
+still carried the BSD 2-Clause text; they now carry the AGPL
+notice.</li>
+</ul>
+</section>
+<footer>
+<p>scripttool. This page is also published as <a href="CHANGES.md">Markdown</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>scripttool</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="scripttool-fountain.7.md">
+</head>
+<body>
+<a href="#main-content" class="visually-hidden">skip to main content</a>
+<nav>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
+    <li><a href="INSTALL.html">INSTALL</a></li>
+    <li><a href="user_manual.html">User Manual</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://github.com/rsdoiel/scripttool">Code Repository</a></li>
+</ul>
+</nav>
+<section id="main-content">
+<h1 id="name">NAME</h1>
+<p>scripttool-fountain - converting, formatting and rendering
+Fountain</p>
+<h1 id="synopsis">SYNOPSIS</h1>
+<p>scripttool VERB [OPTIONS] [INPUT_FILENAME] [OUTPUT_FILENAME]</p>
+<h1 id="description">DESCRIPTION</h1>
+<p>Without an input filename these verbs read standard input and write
+standard output.</p>
+<dl>
+<dt>fountain2fadein</dt>
+<dd>
+to FadeIn. The output filename is required.
+</dd>
+<dt>fountain2fdx</dt>
+<dd>
+to Final Draft XML. A trailing #12A# in a scene heading becomes the
+scene’s Number attribute.
+</dd>
+<dt>fountain2osf</dt>
+<dd>
+to Open Screenplay Format 2.0
+</dd>
+<dt>fountain2json</dt>
+<dd>
+to JSON
+</dd>
+<dt>fountain2yaml</dt>
+<dd>
+to YAML
+</dd>
+<dt>fountain2fountain</dt>
+<dd>
+parse and write the document back out as Fountain
+</dd>
+<dt>fountainfmt</dt>
+<dd>
+pretty print a Fountain document; see the options topic for -notes,
+-synopsis, -section and -width
+</dd>
+<dt>fountain2html</dt>
+<dd>
+Fountain scrippets HTML; see the options topic for -html, -inline-css
+and -link-css
+</dd>
+</dl>
+<h1 id="examples">EXAMPLES</h1>
+<pre class="shell"><code>    scripttool fountain2fdx screenplay.fountain screenplay.fdx
+    scripttool fountainfmt -width 60 screenplay.fountain</code></pre>
+</section>
+<footer>
+<p>scripttool. This page is also published as <a href="scripttool-fountain.7.md">Markdown</a>.</p>
+</footer>
+</body>
+</html>

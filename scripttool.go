@@ -1,34 +1,23 @@
+// Copyright (C) 2021-2026 R. S. Doiel
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 // scripttool is a package focused on converting to/from different
 // file formats used in working with scripts,screenplays and other
 // creative writing.
 //
 // @author R. S. Doiel, <rsdoiel@gmail.com>
-//
-// # BSD 2-Clause License
-//
-// Copyright (c) 2021, R. S. Doiel
-// All rights reserved.
-//
-// Redistribution and use in source and binary forms, with or without
-// modification, are permitted provided that the following conditions are met:
-//
-//   - Redistributions of source code must retain the above copyright notice, this
-//     list of conditions and the following disclaimer.
-//
-//   - Redistributions in binary form must reproduce the above copyright notice,
-//     this list of conditions and the following disclaimer in the documentation
-//     and/or other materials provided with the distribution.
-//
-// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-// DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-// FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-// DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-// SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-// CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-// OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package scripttool
 
 import (
@@ -38,8 +27,6 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
-	"os"
-	"path"
 	"regexp"
 	"sort"
 	"strings"
@@ -58,58 +45,75 @@ var (
 	reConcat = regexp.MustCompile(`&|,| AND `)
 )
 
-// FdxToFadeIn converts an input buffer from .fdx to FadeIn file
-func FdxToFadeIn(in io.Reader, outputFName string) error {
-	src, err := ioutil.ReadAll(in)
+/** writeFadeIn writes OSF XML as a FadeIn file: a zip archive holding one
+ * entry, document.xml, which is the only name FadeIn (and FadeInTo*) read.
+ *
+ * Parameters:
+ *   outputFName (string) — the .fadein file to create
+ *   src ([]byte) — the OSF document, e.g. from OpenScreenplay.ToXML()
+ *
+ * Returns:
+ *   error — from building the archive or writing the file
+ *
+ * Example:
+ *   err := writeFadeIn("screenplay.fadein", src)
+ */
+func writeFadeIn(outputFName string, src []byte) error {
+	buf := new(bytes.Buffer)
+	w := zip.NewWriter(buf)
+	f, err := w.Create("document.xml")
 	if err != nil {
 		return err
 	}
-	document, err := fdx.Parse(src)
-	if err != nil {
+	if _, err := f.Write(src); err != nil {
 		return err
-	}
-	// Convert fdx file to fountain
-	screenplay, err := fountain.Parse([]byte(document.String()))
-	if err != nil {
-		return err
-	}
-	// Convert fountain to OSF 2.0
-	osfDoc := osf.NewOpenScreenplay20()
-	document.FromFountain(screenplay)
-	src, err = osfDoc.ToXML()
-	if err != nil {
-		return err
-	}
-
-	// Write Zip of OSF 2.0 to produce FadeIn file
-	outExt := path.Ext(outputFName)
-	outOSFName := strings.TrimSuffix(outputFName, outExt) + ".osf"
-	out, err := os.Create(outputFName)
-	if err != nil {
-		return err
-	}
-	defer out.Close()
-	w := zip.NewWriter(out)
-	var files = []struct {
-		Name string
-		Body []byte
-	}{
-		{outOSFName, src},
-	}
-	for _, file := range files {
-		f, err := w.Create(file.Name)
-		if err != nil {
-			return err
-		}
-		_, err = f.Write(file.Body)
-		if err != nil {
-			return err
-		}
 	}
 	if err := w.Close(); err != nil {
 		return err
 	}
-	return nil
+	return ioutil.WriteFile(outputFName, buf.Bytes(), 0664)
+}
+
+/** fdxToOSF parses Final Draft XML and returns it as an OSF document, by way
+ * of Fountain as the other conversions do.
+ *
+ * Parameters:
+ *   in (io.Reader) — the .fdx source
+ *
+ * Returns:
+ *   *osf.OpenScreenplay — the converted document
+ *   error — from reading or parsing
+ *
+ * Example:
+ *   doc, err := fdxToOSF(strings.NewReader(fdxSrc))
+ */
+func fdxToOSF(in io.Reader) (*osf.OpenScreenplay, error) {
+	src, err := ioutil.ReadAll(in)
+	if err != nil {
+		return nil, err
+	}
+	document, err := fdx.Parse(src)
+	if err != nil {
+		return nil, err
+	}
+	screenplay, err := fountain.Parse([]byte(document.String()))
+	if err != nil {
+		return nil, err
+	}
+	return fountainToOSF(screenplay), nil
+}
+
+// FdxToFadeIn converts an input buffer from .fdx to FadeIn file
+func FdxToFadeIn(in io.Reader, outputFName string) error {
+	osfDoc, err := fdxToOSF(in)
+	if err != nil {
+		return err
+	}
+	src, err := osfDoc.ToXML()
+	if err != nil {
+		return err
+	}
+	return writeFadeIn(outputFName, src)
 }
 
 // FdxToFountain converts an input buffer from .fdx to a .fountain format.
@@ -166,23 +170,11 @@ func FdxToYAML(in io.Reader, out io.Writer) error {
 
 // FdxToOSF concerts an input buffer from .fdx to Open Screenplay Format 2.0
 func FdxToOSF(in io.Reader, out io.Writer) error {
-	src, err := ioutil.ReadAll(in)
+	osfDoc, err := fdxToOSF(in)
 	if err != nil {
 		return err
 	}
-	document, err := fdx.Parse(src)
-	if err != nil {
-		return err
-	}
-	// Convert fdx file to fountain
-	screenplay, err := fountain.Parse([]byte(document.String()))
-	if err != nil {
-		return err
-	}
-	// Convert fountain to OSF 2.0
-	osfDoc := osf.NewOpenScreenplay20()
-	document.FromFountain(screenplay)
-	src, err = osfDoc.ToXML()
+	src, err := osfDoc.ToXML()
 	if err != nil {
 		return err
 	}
@@ -204,36 +196,7 @@ func OSFToFadeIn(in io.Reader, outputFName string) error {
 	if err != nil {
 		return err
 	}
-
-	// Write Zip of OSF 2.0 to produce FadeIn file
-	outExt := path.Ext(outputFName)
-	outOSFName := strings.TrimSuffix(outputFName, outExt) + ".osf"
-	out, err := os.Create(outputFName)
-	if err != nil {
-		return err
-	}
-	defer out.Close()
-	w := zip.NewWriter(out)
-	var files = []struct {
-		Name string
-		Body []byte
-	}{
-		{outOSFName, src},
-	}
-	for _, file := range files {
-		f, err := w.Create(file.Name)
-		if err != nil {
-			return err
-		}
-		_, err = f.Write(file.Body)
-		if err != nil {
-			return err
-		}
-	}
-	if err := w.Close(); err != nil {
-		return err
-	}
-	return nil
+	return writeFadeIn(outputFName, src)
 }
 
 // OSFToFdx converts the input buffer from .osf to .fdx format.
@@ -564,24 +527,7 @@ func FountainToFadeIn(in io.Reader, outFName string) error {
 	if err != nil {
 		return err
 	}
-	buf := new(bytes.Buffer)
-	w := zip.NewWriter(buf)
-	f, err := w.Create("document.xml")
-	if err != nil {
-		return err
-	}
-	_, err = f.Write(src)
-	if err != nil {
-		return err
-	}
-	w.Close()
-	//NOTE: How do we set the Zipfile's name by write our
-	// buf out to disc.
-	err = ioutil.WriteFile(outFName, buf.Bytes(), 0664)
-	if err != nil {
-		return err
-	}
-	return nil
+	return writeFadeIn(outFName, src)
 }
 
 func inList(list []string, target string) bool {
