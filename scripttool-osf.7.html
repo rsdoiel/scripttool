@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>scripttool</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="scripttool-osf.7.md">
+</head>
+<body>
+<a href="#main-content" class="visually-hidden">skip to main content</a>
+<nav>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
+    <li><a href="INSTALL.html">INSTALL</a></li>
+    <li><a href="user_manual.html">User Manual</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://github.com/rsdoiel/scripttool">Code Repository</a></li>
+</ul>
+</nav>
+<section id="main-content">
+<h1 id="name">NAME</h1>
+<p>scripttool-osf - converting from Open Screenplay Format 2.0</p>
+<h1 id="synopsis">SYNOPSIS</h1>
+<p>scripttool VERB [INPUT_FILENAME] [OUTPUT_FILENAME]</p>
+<h1 id="description">DESCRIPTION</h1>
+<p>Without an input filename these verbs read standard input and write
+standard output. Open Screenplay Format keeps no per-scene number.</p>
+<dl>
+<dt>osf2fadein</dt>
+<dd>
+to FadeIn. The output filename is required.
+</dd>
+<dt>osf2fdx</dt>
+<dd>
+to Final Draft XML
+</dd>
+<dt>osf2fountain</dt>
+<dd>
+to Fountain
+</dd>
+<dt>osf2json</dt>
+<dd>
+to JSON
+</dd>
+<dt>osf2yaml</dt>
+<dd>
+to YAML
+</dd>
+</dl>
+<h1 id="examples">EXAMPLES</h1>
+<pre class="shell"><code>    scripttool osf2fountain screenplay.osf screenplay.fountain</code></pre>
+</section>
+<footer>
+<p>scripttool. This page is also published as <a href="scripttool-osf.7.md">Markdown</a>.</p>
+</footer>
+</body>
+</html>

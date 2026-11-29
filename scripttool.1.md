@@ -1,6 +1,10 @@
-% scripttool(1) scripttool user manual
-% R. S. Doiel
-% October 27, 2026
+---
+title: scripttool
+section: 1
+header: user manual
+footer: "scripttool 0.0.14"
+author: R. S. Doiel
+---
 
 # NAME
 

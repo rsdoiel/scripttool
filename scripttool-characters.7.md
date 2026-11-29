@@ -1,5 +1,10 @@
-% scripttool-characters(7) scripttool 0.0.13
-% R. S. Doiel
+---
+title: scripttool-characters
+section: 7
+header: user manual
+footer: "scripttool 0.0.14"
+author: R. S. Doiel
+---
 
 # NAME
 

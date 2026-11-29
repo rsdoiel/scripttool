@@ -1,8 +1,7 @@
 
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 
-scripttool
-==========
+# scripttool
 
 A tool for working with screenplay file formats (e.g. fdx, fountain, osf, FadeIn).
 
@@ -92,7 +91,7 @@ Get a release from [GitHub](https://github.com/rsdoiel/scripttool/releases), or 
 Build and test
 --------------
 
-You need Go 1.27.3 or later. Pandoc and GNU Make are only needed for the man page and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
+You need Go 1.27.4 or later. Pandoc and GNU Make are only needed for the man page and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
 
 ~~~shell
 make          # build scripttool into bin/ and the man page into man/

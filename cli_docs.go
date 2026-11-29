@@ -1,9 +1,13 @@
 package scripttool
 
 const (
-	HelpText = `% scripttool(1) scripttool user manual
-% R. S. Doiel
-% October 27, 2026
+	HelpText = `---
+title: scripttool
+section: 1
+header: user manual
+footer: "scripttool {version}"
+author: R. S. Doiel
+---
 
 # NAME
 

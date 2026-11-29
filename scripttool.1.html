@@ -3,6 +3,7 @@
 <head>
     <title>scripttool</title>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="scripttool.1.md">
 </head>
 <body>
 <a href="#main-content" class="visually-hidden">skip to main content</a>
@@ -10,6 +11,7 @@
 <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
     <li><a href="INSTALL.html">INSTALL</a></li>
     <li><a href="user_manual.html">User Manual</a></li>
     <li><a href="about.html">About</a></li>
@@ -58,6 +60,10 @@ Convert a FadeIn file to JSON format
 <dd>
 Convert a FadeIn file to Open Screenplay Format 2.0
 </dd>
+<dt>fadein2yaml</dt>
+<dd>
+Convert a FadeIn file to YAML format
+</dd>
 </dl>
 <h2 id="convert-final-draft-xml">Convert Final Draft XML</h2>
 <dl>
@@ -73,6 +79,10 @@ format)
 <dt>fdx2json</dt>
 <dd>
 Convert from Final Draft XML (“*.fdx” files) to JSON
+</dd>
+<dt>fdx2yaml</dt>
+<dd>
+Convert from Final Draft XML (“*.fdx” files) to YAML
 </dd>
 <dt>fdx2osf</dt>
 <dd>
@@ -99,6 +109,10 @@ Convert from Open Screenplay Format 2.0 to Fountain screenplay format
 <dd>
 Convert from Open Screenplay Format 2.0 to JSON
 </dd>
+<dt>osf2yaml</dt>
+<dd>
+Convert from Open Screenplay Format 2.0 to YAML
+</dd>
 </dl>
 <h2 id="convert-fountain-fomat">Convert Fountain fomat</h2>
 <dl>
@@ -114,10 +128,22 @@ Convert a Fountain screenplay formatted file to Final Draft XML
 <dd>
 Convert a Fountain screenplay formatted file to JSON
 </dd>
+<dt>fountain2yaml</dt>
+<dd>
+Convert a Fountain screenplay formatted file to YAML
+</dd>
 <dt>fountain2osf</dt>
 <dd>
 Convert a Fountain screenplay formatted file to Open Screenplay Format
 2.0
+</dd>
+<dt>fountain2fountain</dt>
+<dd>
+Parse a Fountain screenplay and write it back out as Fountain
+</dd>
+<dt>fountain2html</dt>
+<dd>
+Render a Fountain screenplay as Fountain scrippets HTML
 </dd>
 <dt>fountainfmt</dt>
 <dd>
@@ -130,18 +156,22 @@ fountain file is parse and resulting JSON structure is analyzed to
 produce the count of character references in the elements of the file.
 </dd>
 </dl>
+<h1 id="help-topics">HELP TOPICS</h1>
+<p><em>scripttool help</em> prints this manual. <em>scripttool help
+index</em> lists the help topics and <em>scripttool help TOPIC</em>
+prints one of them.</p>
 <h1 id="options">OPTIONS</h1>
 <p>Below are a set of options available.</p>
 <dl>
-<dt>-help</dt>
+<dt>-h, -help</dt>
 <dd>
 display help
 </dd>
-<dt>-license</dt>
+<dt>-l, -license</dt>
 <dd>
 display license
 </dd>
-<dt>-version</dt>
+<dt>-v, -version</dt>
 <dd>
 display version number
 </dd>
@@ -193,6 +223,40 @@ pretty print output
 sort characters alphabetically instead of appearence order
 </dd>
 </dl>
+<h1 id="exit-status">EXIT STATUS</h1>
+<dl>
+<dt>0</dt>
+<dd>
+success
+</dd>
+<dt>2</dt>
+<dd>
+bad command line: an unknown option or verb, a surplus argument, a
+missing FadeIn file name
+</dd>
+<dt>65</dt>
+<dd>
+the input cannot be read as the format the verb expects
+</dd>
+<dt>66</dt>
+<dd>
+an input file does not exist
+</dd>
+<dt>73</dt>
+<dd>
+the output file cannot be created
+</dd>
+<dt>74</dt>
+<dd>
+reading or writing failed part way
+</dd>
+<dt>77</dt>
+<dd>
+the operating system refused access to a file
+</dd>
+</dl>
+<p>The output file is created only after the conversion has
+succeeded.</p>
 <h1 id="examples">EXAMPLES</h1>
 <p>Converting <em>screenplay.fdx</em> to <em>screenplay.fountain</em> (2
 examples)</p>
@@ -209,7 +273,7 @@ alphabetically using the “-alpha” option.</p>
     scripttool characters -alpha screenplay.fountain</code></pre>
 </section>
 <footer>
-<p>scripttool</p>
+<p>scripttool. This page is also published as <a href="scripttool.1.md">Markdown</a>.</p>
 </footer>
 </body>
 </html>

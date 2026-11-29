@@ -1,6 +1,6 @@
 module github.com/rsdoiel/scripttool
 
-go 1.27.3
+go 1.27.4
 
 require (
 	github.com/rsdoiel/fdx v1.0.5

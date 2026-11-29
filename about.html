@@ -3,6 +3,7 @@
 <head>
     <title>scripttool</title>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="about.md">
 </head>
 <body>
 <a href="#main-content" class="visually-hidden">skip to main content</a>
@@ -10,6 +11,7 @@
 <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
     <li><a href="INSTALL.html">INSTALL</a></li>
     <li><a href="user_manual.html">User Manual</a></li>
     <li><a href="about.html">About</a></li>
@@ -18,11 +20,18 @@
 </nav>
 <section id="main-content">
 <h1 id="about-this-software">About this software</h1>
-<h2 id="scripttool-0.0.11">scripttool 0.0.11</h2>
-<p>Requires fountain v1.0.3; the go directive is now 1.26.4. Fountain
-scene numbers and boneyards are parsed by that release. fdx and osf are
-still required at v1.0.2 and v0.0.7, so the FDX scene Number attribute
-(fdx v1.0.4) arrives when go.mod requires the new fdx.</p>
+<h2 id="scripttool-0.0.14">scripttool 0.0.14</h2>
+<p>fdx2osf and fdx2fadein no longer write an empty document, and Fade In
+5.0.15 opens the .fadein files scripttool writes (pull request #5);
+requires osf v0.0.10, fountain v1.0.4 and fdx v1.0.5. The command
+follows the workspace exit codes (2 usage, 65 data, 66 no input, 73
+cannot create, 74 io, 77 no permission) instead of exiting 1 for every
+failure, and writes its output only after the conversion succeeds. The
+help text starts with YAML front matter, the documentation website is
+published for the Markdown web (index.md, /.well-known/toc.opml, a
+Markdown alternate link on each page), release.bash and release.ps1
+resume an interrupted draft release, and the BSD source headers are
+replaced with the AGPL notice. Go 1.27.4 is the minimum version.</p>
 <h2 id="authors">Authors</h2>
 <ul>
 <li><a href="https://orcid.org/0000-0003-0900-6903">R. S. Doiel</a></li>
@@ -43,14 +52,14 @@ Tracker</a></li>
 </ul>
 <h2 id="programming-languages">Programming languages</h2>
 <ul>
-<li>Go &gt;= 1.26.4</li>
+<li>Go &gt;= 1.27.4</li>
 </ul>
 <h2 id="software-requirements">Software Requirements</h2>
 <ul>
-<li>Go &gt;= 1.26.4</li>
-<li>github.com/rsdoiel/fountain &gt;= 1.0.3</li>
-<li>github.com/rsdoiel/fdx &gt;= 1.0.2</li>
-<li>github.com/rsdoiel/osf &gt;= 0.0.7</li>
+<li>Go &gt;= 1.27.4</li>
+<li>github.com/rsdoiel/fountain &gt;= 1.0.4</li>
+<li>github.com/rsdoiel/fdx &gt;= 1.0.5</li>
+<li>github.com/rsdoiel/osf &gt;= 0.0.10</li>
 </ul>
 <h2 id="software-suggestions">Software Suggestions</h2>
 <ul>
@@ -60,7 +69,7 @@ Tracker</a></li>
 </ul>
 </section>
 <footer>
-<p>scripttool</p>
+<p>scripttool. This page is also published as <a href="about.md">Markdown</a>.</p>
 </footer>
 </body>
 </html>

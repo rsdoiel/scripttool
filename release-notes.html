@@ -3,6 +3,7 @@
 <head>
     <title>scripttool</title>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="release-notes.md">
 </head>
 <body>
 <a href="#main-content" class="visually-hidden">skip to main content</a>
@@ -10,6 +11,7 @@
 <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
     <li><a href="INSTALL.html">INSTALL</a></li>
     <li><a href="user_manual.html">User Manual</a></li>
     <li><a href="about.html">About</a></li>
@@ -18,17 +20,67 @@
 </nav>
 <section id="main-content">
 <h1 id="releases">Releases</h1>
+<h2 id="v0.0.14-2026-11-28-fade-in-output-and-exit-codes">v0.0.14,
+2026-11-28, Fade In output and exit codes</h2>
+<p><code>fdx2osf</code> and <code>fdx2fadein</code> no longer write an
+empty document, and Fade In 5.0.15 opens the <code>.fadein</code> files
+scripttool writes (pull request #5). Requires <code>osf</code> v0.0.10,
+<code>fountain</code> v1.0.4 and <code>fdx</code> v1.0.5. The command
+follows the workspace exit codes: 2 for a bad command line, 65 for input
+in the wrong format, 66 for a missing input, 73 for an output that
+cannot be created, 74 for a read or write failure, 77 for a permission
+refusal; a script that tested for exit status 1 must test for non-zero.
+The help text starts with YAML front matter, the website is published
+for the Markdown web, and the source headers are AGPL-3.0 throughout.
+Builds with Go 1.27.4. See <code>CHANGES.md</code> for the detail.</p>
+<h2 id="v0.0.13-2026-10-27-help-index">v0.0.13, 2026-10-27, help
+index</h2>
+<p>Adds a help index. <code>scripttool help index</code> lists the help
+topics (<code>fadein</code>, <code>fdx</code>, <code>osf</code>,
+<code>fountain</code>, <code>characters</code>, <code>options</code>,
+<code>examples</code>) and <code>scripttool help TOPIC</code> prints
+one. Before this, <code>help index</code> tried to open a file named
+<code>index</code> and exited 1. An unknown topic, or more than one
+argument after <code>help</code>, exits 2. Each topic also has a section
+7 man page, <code>scripttool-TOPIC.7.md</code>, built by
+<code>make</code>.</p>
+<p>The manual now documents the <code>fadein2yaml</code>,
+<code>fdx2yaml</code>, <code>fountain2yaml</code>,
+<code>osf2yaml</code>, <code>fountain2fountain</code> and
+<code>fountain2html</code> verbs it had left out.</p>
+<p>Builds with Go 1.27.3 (the <code>go</code> directive and
+<code>softwareRequirements</code>). The Makefile gains a
+<code>check-release</code> target, which the <code>release</code> target
+runs after <code>generate</code>, and the stale
+<code>codemeta-*.tmpl</code> templates are removed. Requires
+<code>fountain</code> v1.0.3, <code>fdx</code> v1.0.4 and
+<code>osf</code> v0.0.9. <code>version.go</code>, <code>about.md</code>,
+<code>CITATION.cff</code> and the installers are regenerated from
+<code>codemeta.json</code> for this release.</p>
+<h2 id="v0.0.12-2026-10-20-release-text-corrected">v0.0.12, 2026-10-20,
+release text corrected</h2>
+<p>Corrects v0.0.11, whose notes said <code>scripttool</code> still
+required <code>fdx</code> v1.0.2 and <code>osf</code> v0.0.7. It
+requires <code>fdx</code> v1.0.4 and <code>osf</code> v0.0.9 (and
+<code>fountain</code> v1.0.3), so a Fountain scene number
+(<code>INT. KITCHEN - DAY #12A#</code>) becomes Final Draft’s
+<code>Number</code> attribute in <code>fountain2fdx</code> and comes
+back in <code>fdx2fountain</code>. A boneyard stays a visible paragraph
+in FDX and OSF, and OSF keeps no per-scene number.
+<code>version.go</code>, <code>about.md</code>,
+<code>CITATION.cff</code> and the installers are regenerated from
+<code>codemeta.json</code> for this release.</p>
 <h2 id="v0.0.11-2026-10-20-fountain-v1.0.3">v0.0.11, 2026-10-20,
 fountain v1.0.3</h2>
-<p>Requires <code>fountain</code> v1.0.3, which types a boneyard and
-reads a scene number written at the end of a scene heading
-(<code>INT. KITCHEN - DAY #12A#</code>). The <code>go</code> directive
-is now 1.26.4. Conversions are unchanged: a boneyard stays a visible
-paragraph in FDX and OSF, and a scene number stays in the heading text.
-<code>fdx</code> v1.0.4 maps the number to Final Draft’s
-<code>Number</code> attribute; <code>scripttool</code> still requires
-<code>fdx</code> v1.0.2 and <code>osf</code> v0.0.7, so that arrives
-when <code>go.mod</code> is moved to the new <code>fdx</code>.</p>
+<p>Requires <code>fountain</code> v1.0.3, <code>fdx</code> v1.0.4 and
+<code>osf</code> v0.0.9. The <code>go</code> directive is now 1.26.4.
+<code>fountain</code> v1.0.3 types a boneyard and reads a scene number
+written at the end of a scene heading
+(<code>INT. KITCHEN - DAY #12A#</code>), and <code>fdx</code> v1.0.4
+writes that number as Final Draft’s <code>Number</code> attribute and
+reads it back, so a scene number survives <code>fountain2fdx</code> and
+<code>fdx2fountain</code>. A boneyard stays a visible paragraph in FDX
+and OSF, and OSF keeps no per-scene number.</p>
 <h2 id="v0.0.7-2022-08-07-project-refresh">v0.0.7, 2022-08-07, project
 refresh</h2>
 <p>This release is mostly a code re-organization due to changes in how
@@ -49,7 +101,7 @@ it is order of appearance but there is now an option <code>-alpha</code>
 for alphabetical sorts.</p>
 </section>
 <footer>
-<p>scripttool</p>
+<p>scripttool. This page is also published as <a href="release-notes.md">Markdown</a>.</p>
 </footer>
 </body>
 </html>

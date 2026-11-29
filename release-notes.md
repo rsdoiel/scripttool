@@ -5,6 +5,11 @@ title: scripttool releases
 Releases
 ========
 
+v0.0.14, 2026-11-28, Fade In output and exit codes
+---------------------------------------------------
+
+`fdx2osf` and `fdx2fadein` no longer write an empty document, and Fade In 5.0.15 opens the `.fadein` files scripttool writes (pull request #5). Requires `osf` v0.0.10, `fountain` v1.0.4 and `fdx` v1.0.5. The command follows the workspace exit codes: 2 for a bad command line, 65 for input in the wrong format, 66 for a missing input, 73 for an output that cannot be created, 74 for a read or write failure, 77 for a permission refusal; a script that tested for exit status 1 must test for non-zero. The help text starts with YAML front matter, the website is published for the Markdown web, and the source headers are AGPL-3.0 throughout. Builds with Go 1.27.4. See `CHANGES.md` for the detail.
+
 v0.0.13, 2026-10-27, help index
 -------------------------------
 

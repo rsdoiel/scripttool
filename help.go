@@ -40,8 +40,13 @@ type HelpTopic struct {
  *   for _, t := range HelpTopics { fmt.Println(t.Name) }
  */
 var HelpTopics = []HelpTopic{
-	{"fadein", "convert from FadeIn files", `% {app_name}-fadein(7) {app_name} {version}
-% R. S. Doiel
+	{"fadein", "convert from FadeIn files", `---
+title: {app_name}-fadein
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -77,8 +82,13 @@ fadein2osf
     {app_name} fadein2fountain screenplay.fadein screenplay.fountain
 ~~~
 `},
-	{"fdx", "convert from Final Draft XML", `% {app_name}-fdx(7) {app_name} {version}
-% R. S. Doiel
+	{"fdx", "convert from Final Draft XML", `---
+title: {app_name}-fdx
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -116,8 +126,13 @@ To write Final Draft XML use fountain2fdx, osf2fdx or fadein2fdx.
     {app_name} fdx2fountain screenplay.fdx screenplay.fountain
 ~~~
 `},
-	{"osf", "convert from Open Screenplay Format", `% {app_name}-osf(7) {app_name} {version}
-% R. S. Doiel
+	{"osf", "convert from Open Screenplay Format", `---
+title: {app_name}-osf
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -153,8 +168,13 @@ osf2yaml
     {app_name} osf2fountain screenplay.osf screenplay.fountain
 ~~~
 `},
-	{"fountain", "convert, format and render Fountain text", `% {app_name}-fountain(7) {app_name} {version}
-% R. S. Doiel
+	{"fountain", "convert, format and render Fountain text", `---
+title: {app_name}-fountain
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -203,8 +223,13 @@ fountain2html
     {app_name} fountainfmt -width 60 screenplay.fountain
 ~~~
 `},
-	{"characters", "list the characters in a Fountain file", `% {app_name}-characters(7) {app_name} {version}
-% R. S. Doiel
+	{"characters", "list the characters in a Fountain file", `---
+title: {app_name}-characters
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -227,8 +252,13 @@ alphabetically instead. The input must be Fountain.
     {app_name} characters -alpha screenplay.fountain
 ~~~
 `},
-	{"options", "options that follow a verb", `% {app_name}-options(7) {app_name} {version}
-% R. S. Doiel
+	{"options", "options that follow a verb", `---
+title: {app_name}-options
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -275,8 +305,13 @@ alphabetically instead. The input must be Fountain.
 
 A filename of - means standard input or standard output.
 `},
-	{"examples", "worked examples", `% {app_name}-examples(7) {app_name} {version}
-% R. S. Doiel
+	{"examples", "worked examples", `---
+title: {app_name}-examples
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
 
 # NAME
 
