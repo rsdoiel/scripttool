@@ -14,7 +14,7 @@ maintainer:
     id: https://orcid.org/0000-0003-0900-6903
 
 repository_code: https://github.com/rsdoiel/scripttool
-version: 0.0.14
+version: 0.0.15
 license_url: https://www.gnu.org/licenses/agpl-3.0.txt
 
 programming_language:
@@ -25,15 +25,15 @@ keywords:
   - text markup
   - screen play
 
-date_released: 2026-11-28
+date_released: 2026-12-05
 ---
 
 About this software
 ===================
 
-## scripttool 0.0.14
+## scripttool 0.0.15
 
-fdx2osf and fdx2fadein no longer write an empty document, and Fade In 5.0.15 opens the .fadein files scripttool writes (pull request #5); requires osf v0.0.10, fountain v1.0.4 and fdx v1.0.5. The command follows the workspace exit codes (2 usage, 65 data, 66 no input, 73 cannot create, 74 io, 77 no permission) instead of exiting 1 for every failure, and writes its output only after the conversion succeeds. The help text starts with YAML front matter, the documentation website is published for the Markdown web (index.md, /.well-known/toc.opml, a Markdown alternate link on each page), release.bash and release.ps1 resume an interrupted draft release, and the BSD source headers are replaced with the AGPL notice. Go 1.27.4 is the minimum version.
+- Updated dependencies to the latest released fountain, fdx, and osf.
 
 ## Authors
 
