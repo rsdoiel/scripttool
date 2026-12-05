@@ -19,9 +19,9 @@
   ],
   "softwareRequirements": [
     "Go >= 1.27.4",
-    "github.com/rsdoiel/fountain >= 1.0.4",
-    "github.com/rsdoiel/fdx >= 1.0.5",
-    "github.com/rsdoiel/osf >= 0.0.10"
+    "github.com/rsdoiel/fountain >= 1.0.5",
+    "github.com/rsdoiel/fdx >= 1.0.6",
+    "github.com/rsdoiel/osf >= 0.0.11"
   ],
   "softwareSuggestions": [
     "CMTools >= 0.0.45b",
