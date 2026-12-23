@@ -11,7 +11,7 @@ Bugs
 - [x] fountain parser is miss-identifying some elements as character when they are things like scene headings. This should up in JSON output and characters report, see testdata/sample-07.fountain for example of bug
     - `scripttool fountain2json testdata/sample-07.fountain`
     - `scripttool characters testdata/sample-07.fountain`
-    + Checked 2026-12-23 with the unreleased fountain 1.0.6: `characters testdata/sample-07.fountain` lists 29 names and no headings. Needs fountain 1.0.6 in go.mod.
+    + Checked 2026-12-23 with the unreleased fountain 1.0.6: `characters testdata/sample-07.fountain` listed no headings, but dropped most multi word names; with that fixed it lists 49. Needs fountain 1.0.6 in go.mod.
 
 
 Next
@@ -79,3 +79,9 @@ To match the workspace standard (knowledge and opml are the models; Go 1.27.3 ac
 - [x] Remove `snap/`; the curl installer is the install route.
 - [x] release.ps1: take knowledge's (existing-draft check, checksums).
 - [x] DR-0003 exit codes (2, 65, 66, 73, 74, 77) with `ExitError` and `ExitCode`, the output created only after the conversion succeeds, an unknown verb or a missing FadeIn name is a usage error (`fadein2yaml` with no input no longer succeeds silently), `-h`, `-l` and `-v` spellings, messages led by the program name; tested through the built binary (`cmd/scripttool/main_test.go`). Unreleased.
+
+## Reports (2026-12-23)
+
+- [x] `scene`, `location`, `character`, `cast` and `statistics` verbs; `characters` keeps multi word names, which it dropped before.
+- [ ] Release **fountain** 1.0.6, **fdx** 1.0.7 and **osf** 0.0.12 first, then require them in go.mod: the reports do not build against fountain 1.0.5.
+- [ ] Compare estimated page lengths with Final Draft or Fade In.

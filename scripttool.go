@@ -27,8 +27,7 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
-	"regexp"
-	"sort"
+	"slices"
 	"strings"
 
 	// My packages
@@ -38,11 +37,6 @@ import (
 
 	// 3rdParty Packages
 	"gopkg.in/yaml.v3"
-)
-
-var (
-	reParens = regexp.MustCompile(`\([[:alnum:]|[:space:]|\.|,|\?]+\)`)
-	reConcat = regexp.MustCompile(`&|,| AND `)
 )
 
 /** writeFadeIn writes OSF XML as a FadeIn file: a zip archive holding one
@@ -530,73 +524,39 @@ func FountainToFadeIn(in io.Reader, outFName string) error {
 	return writeFadeIn(outFName, src)
 }
 
-func inList(list []string, target string) bool {
-	for _, val := range list {
-		if strings.Compare(val, target) == 0 {
-			return true
-		}
+/** CharacterList writes the speaking characters of a Fountain document, one
+ * per line, in order of first appearance.
+ *
+ * Parameters:
+ *   in (io.Reader) — the Fountain document
+ *   out (io.Writer) — where the list goes
+ *   alphaSort (bool) — sort by name instead
+ *
+ * Returns:
+ *   error — from reading or parsing
+ *
+ * Example:
+ *   err := CharacterList(os.Stdin, os.Stdout, false)
+ */
+func CharacterList(in io.Reader, out io.Writer, alphaSort bool) error {
+	src, err := io.ReadAll(in)
+	if err != nil {
+		return err
 	}
-	return false
+	script, err := Analyze(src, nil)
+	if err != nil {
+		return err
+	}
+	return writeNames(out, script, alphaSort)
 }
 
-// CharacterList lists character in a screenplay (in should
-// be fountain formated text).
-func CharacterList(in io.Reader, out io.Writer, alphaSort bool) error {
-	src, err := ioutil.ReadAll(in)
-	if err != nil {
-		return err
-	}
-	// text must be in Fountain format
-	screenplay, err := fountain.Parse(src)
-	if err != nil {
-		return err
-	}
-	characters := []string{}
-	for _, element := range screenplay.Elements {
-		if element.Type == fountain.CharacterType {
-			name := strings.TrimSpace(element.Content)
-			if name != "" {
-				// Remove parentheticals
-				if reParens.MatchString(name) {
-					name = strings.TrimSpace(reParens.ReplaceAllString(name, ""))
-				}
-				// handle multiple names
-				if strings.Contains(name, ` `) {
-					parts := []string{}
-					for _, s := range strings.Split(name, ` `) {
-						if strings.HasSuffix(s, "'S") {
-							s = strings.TrimSuffix(s, "'S")
-						}
-						if strings.TrimSpace(s) != "" {
-							parts = append(parts, s)
-						}
-					}
-					name = strings.TrimSpace(strings.Join(parts, " "))
-					// Now handle possible & or "AND" joins
-					if reConcat.MatchString(name) {
-						name = reConcat.ReplaceAllString(name, ",")
-						for _, s := range strings.Split(name, ",") {
-							s = strings.TrimSpace(s)
-							if !inList(characters, s) {
-								characters = append(characters, s)
-							}
-						}
-					}
-				} else {
-					if name != "" {
-						if !inList(characters, name) {
-							characters = append(characters, name)
-						}
-					}
-				}
-			}
-		}
-	}
+func writeNames(out io.Writer, script *Script, alphaSort bool) error {
+	names := slices.Clone(script.Names)
 	if alphaSort {
-		sort.Strings(characters)
+		slices.Sort(names)
 	}
-	fmt.Fprintf(out, "%s\n", strings.Join(characters, "\n"))
-	return nil
+	_, err := fmt.Fprintf(out, "%s\n", strings.Join(names, "\n"))
+	return err
 }
 
 // FountainToHTML takes a fountain script and formats it in

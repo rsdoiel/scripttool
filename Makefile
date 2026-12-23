@@ -23,7 +23,7 @@ MAN_PAGES_1 = $(shell ls -1 *.1.md | sed -E 's/.1.md/.1/g')
 # "scripttool help TOPIC". The list is explicit, not a glob, so a new topic is
 # not skipped before its page exists; TestMakefileHelpTopicsMatch keeps it equal
 # to HelpTopics in help.go. Add a topic in both places.
-HELP_TOPICS = fadein fdx osf fountain characters options examples
+HELP_TOPICS = fadein fdx osf fountain characters reports options examples
 
 MAN_PAGES_7 = $(foreach T,$(HELP_TOPICS),$(PROJECT)-$(T).7)
 

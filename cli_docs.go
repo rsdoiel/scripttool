@@ -111,6 +111,23 @@ fountainfmt
 characters
 : Provide a character list from a fountain formatted file. Internally the fountain file is parse and resulting JSON structure is analyzed to produce the count of character references in the elements of the file.
 
+scene
+: Report each scene: number, location, time of day, length and characters
+
+location
+: Report each location and how often it appears
+
+character NAME
+: Report one character's scenes and dialogue
+
+cast
+: Report every speaking character
+
+statistics
+: Report word, element, scene and character counts
+
+See _scripttool help reports_ for the report options.
+
 
 
 # HELP TOPICS
