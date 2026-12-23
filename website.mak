@@ -22,7 +22,7 @@ PROGRAMS = scripttool
 
 # Every published page, in the order of the table of contents, README.md first:
 # it is the home page. TODO.md and index.md (a copy of README.md) are not pages.
-PAGE_ORDER = README.md user_manual.md scripttool.1.md scripttool-fadein.7.md scripttool-fdx.7.md scripttool-osf.7.md scripttool-fountain.7.md scripttool-characters.7.md scripttool-options.7.md scripttool-examples.7.md testdata.md release-notes.md INSTALL.md INSTALL_NOTES_macOS.md INSTALL_NOTES_Windows.md CHANGES.md about.md
+PAGE_ORDER = README.md user_manual.md scripttool.1.md scripttool-fadein.7.md scripttool-fdx.7.md scripttool-osf.7.md scripttool-fountain.7.md scripttool-characters.7.md scripttool-reports.7.md scripttool-options.7.md scripttool-examples.7.md testdata.md release-notes.md INSTALL.md INSTALL_NOTES_macOS.md INSTALL_NOTES_Windows.md CHANGES.md about.md
 
 NO_PUBLISH = TODO.md NOTES.md index.md
 

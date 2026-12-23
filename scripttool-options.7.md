@@ -2,7 +2,7 @@
 title: scripttool-options
 section: 7
 header: user manual
-footer: "scripttool 0.0.15"
+footer: "scripttool 0.0.16"
 author: R. S. Doiel
 ---
 

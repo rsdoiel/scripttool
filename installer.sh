@@ -1,11 +1,11 @@
 #!/bin/sh
-# generated with CMTools 0.0.15 1d84073
+# generated with CMTools 0.0.16 4646b0c
 
 #
 # Set the package name and version to install
 #
 PACKAGE="scripttool"
-VERSION="0.0.15"
+VERSION="0.0.16"
 GIT_GROUP="rsdoiel"
 RELEASE="https://github.com/$GIT_GROUP/$PACKAGE/releases/tag/v$VERSION"
 if [ "$PKG_VERSION" != "" ]; then

@@ -2,7 +2,7 @@
 <opml version="2.0">
 	<head>
 		<title>scripttool</title>
-		<dateModified>Sat, 28 Nov 2026 17:04:12 -0800</dateModified>
+		<dateModified>Sat, 5 Dec 2026 08:20:55 -0800</dateModified>
 	</head>
 	<body>
 		<outline text="Pages">
@@ -14,6 +14,7 @@
 			<outline text="scripttool-osf(7)" url="https://rsdoiel.github.io/scripttool/scripttool-osf.7.md"></outline>
 			<outline text="scripttool-fountain(7)" url="https://rsdoiel.github.io/scripttool/scripttool-fountain.7.md"></outline>
 			<outline text="scripttool-characters(7)" url="https://rsdoiel.github.io/scripttool/scripttool-characters.7.md"></outline>
+			<outline text="scripttool-reports(7)" url="https://rsdoiel.github.io/scripttool/scripttool-reports.7.md"></outline>
 			<outline text="scripttool-options(7)" url="https://rsdoiel.github.io/scripttool/scripttool-options.7.md"></outline>
 			<outline text="scripttool-examples(7)" url="https://rsdoiel.github.io/scripttool/scripttool-examples.7.md"></outline>
 			<outline text="About the test data" url="https://rsdoiel.github.io/scripttool/testdata.md"></outline>

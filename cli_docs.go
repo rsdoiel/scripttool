@@ -109,7 +109,7 @@ fountainfmt
 : Pretty print a fountain screenplay format
 
 characters
-: Provide a character list from a fountain formatted file. Internally the fountain file is parse and resulting JSON structure is analyzed to produce the count of character references in the elements of the file.
+: List the speaking characters, one per line
 
 scene
 : Report each scene: number, location, time of day, length and characters

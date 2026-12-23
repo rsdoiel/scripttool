@@ -22,11 +22,11 @@
 <h1 id="name">NAME</h1>
 <p>scripttool-characters - list the characters in a Fountain file</p>
 <h1 id="synopsis">SYNOPSIS</h1>
-<p>scripttool characters [-alpha] [INPUT_FILENAME]</p>
+<p>scripttool characters [-alpha] [-alias FROM=TO] [INPUT_FILENAME]</p>
 <h1 id="description">DESCRIPTION</h1>
-<p>Parses the Fountain document and counts the references to each
-character in its elements. The list is in order of appearance; -alpha
-sorts it alphabetically instead. The input must be Fountain.</p>
+<p>Lists the speaking characters, one per line, in order of first
+appearance; -alpha sorts them by name instead. The input format follows
+the file name, as for the other reports; see the reports topic.</p>
 <h1 id="examples">EXAMPLES</h1>
 <pre class="shell"><code>    scripttool characters screenplay.fountain
     scripttool characters -alpha screenplay.fountain</code></pre>

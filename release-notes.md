@@ -5,6 +5,11 @@ title: scripttool releases
 Releases
 ========
 
+v0.0.16, 2026-12-23, Script reports
+-----------------------------------
+
+New `scene`, `location`, `character`, `cast` and `statistics` verbs report on Fountain, FDX, OSF and Fade In files, as text, CSV or JSON. `characters` keeps names of more than one word. Requires `fountain` v1.0.6, `fdx` v1.0.7 and `osf` v0.0.12, which read some scripts differently and change what the conversions write; `fountain2html` leaves boneyard text out. Builds with Go 1.27.5. See `CHANGES.md` for the detail.
+
 v0.0.14, 2026-11-28, Fade In output and exit codes
 ---------------------------------------------------
 

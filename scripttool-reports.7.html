@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>scripttool</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="scripttool-reports.7.md">
+</head>
+<body>
+<a href="#main-content" class="visually-hidden">skip to main content</a>
+<nav>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
+    <li><a href="INSTALL.html">INSTALL</a></li>
+    <li><a href="user_manual.html">User Manual</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://github.com/rsdoiel/scripttool">Code Repository</a></li>
+</ul>
+</nav>
+<section id="main-content">
+<h1 id="name">NAME</h1>
+<p>scripttool-reports - report on a screenplay</p>
+<h1 id="synopsis">SYNOPSIS</h1>
+<p>scripttool scene <a href="#options">OPTIONS</a> [INPUT_FILENAME]</p>
+<p>scripttool location <a href="#options">OPTIONS</a>
+[INPUT_FILENAME]</p>
+<p>scripttool character <a href="#options">OPTIONS</a> NAME
+[INPUT_FILENAME]</p>
+<p>scripttool cast <a href="#options">OPTIONS</a> [INPUT_FILENAME]</p>
+<p>scripttool statistics <a href="#options">OPTIONS</a>
+[INPUT_FILENAME]</p>
+<h1 id="description">DESCRIPTION</h1>
+<p>The input format follows the file name: .fdx, .osf or .fadein, and
+Fountain for anything else, including standard input.</p>
+<dl>
+<dt>scene</dt>
+<dd>
+each scene’s number, interior or exterior, location, time of day, length
+and characters
+</dd>
+<dt>location</dt>
+<dd>
+each location and how often it appears in scene headings
+</dd>
+<dt>character</dt>
+<dd>
+one character’s scenes and dialogue
+</dd>
+<dt>cast</dt>
+<dd>
+every speaking character with scenes, speeches, words and locations
+</dd>
+<dt>statistics</dt>
+<dd>
+word, element, scene and character counts
+</dd>
+</dl>
+<p>Scene numbers are the script’s own. In a script with some numbers an
+unnumbered scene shows “-”; a script with none is counted from 1.</p>
+<p>Character names ignore case and extensions such as (V.O.) and
+(CONT’D). Different names stay different unless joined with -alias. A
+character is listed for a scene when they speak in it, or when they are
+named in its action and speak elsewhere in the script.</p>
+<p>Page lengths are estimates in eighths of a page: 55 lines to a page,
+action wrapped at 60 characters, dialogue at 35 and parentheticals at
+25.</p>
+<h1 id="options">OPTIONS</h1>
+<dl>
+<dt>-json</dt>
+<dd>
+write JSON
+</dd>
+<dt>-csv</dt>
+<dd>
+write CSV; for character, one row for each speech
+</dd>
+<dt>-alias FROM=TO</dt>
+<dd>
+report the name FROM as TO; may be repeated
+</dd>
+<dt>-alpha</dt>
+<dd>
+order by name (location, cast and characters)
+</dd>
+<dt>-i FILENAME</dt>
+<dd>
+input filename
+</dd>
+<dt>-o FILENAME</dt>
+<dd>
+output filename
+</dd>
+</dl>
+<h1 id="exit-status">EXIT STATUS</h1>
+<p>0 on success, 1 when the named character is not in the script, 2 for
+a command line mistake, 65 for input that can not be read as its format,
+66 for a missing input file.</p>
+<h1 id="examples">EXAMPLES</h1>
+<pre class="shell"><code>    scripttool scene screenplay.fountain
+    scripttool location -csv screenplay.fdx locations.csv
+    scripttool character &quot;Mrs. Voss&quot; screenplay.fadein
+    scripttool cast -alias &quot;TEX&#39;S VOICE=TEX&quot; screenplay.osf</code></pre>
+</section>
+<footer>
+<p>scripttool. This page is also published as <a href="scripttool-reports.7.md">Markdown</a>.</p>
+</footer>
+</body>
+</html>

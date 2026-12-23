@@ -14,26 +14,26 @@ maintainer:
     id: https://orcid.org/0000-0003-0900-6903
 
 repository_code: https://github.com/rsdoiel/scripttool
-version: 0.0.15
+version: 0.0.16
 license_url: https://www.gnu.org/licenses/agpl-3.0.txt
 
 programming_language:
-  - Go >= 1.27.4
+  - Go >= 1.27.5
 
 keywords:
   - GitHub
   - text markup
   - screen play
 
-date_released: 2026-12-05
+date_released: 2026-12-23
 ---
 
 About this software
 ===================
 
-## scripttool 0.0.15
+## scripttool 0.0.16
 
-- Updated dependencies to the latest released fountain, fdx, and osf.
+New reports: scene, location, character, cast and statistics, reading Fountain, FDX, OSF and Fade In and writing text, CSV or JSON. characters keeps names of more than one word, which it dropped. Updated to fountain 1.0.6, fdx 1.0.7 and osf 0.0.12, which change how some scripts are read and what the conversions write; fountain2html leaves boneyard text out. Go 1.27.5 is the minimum version.
 
 ## Authors
 
@@ -55,17 +55,17 @@ A library and command line program for working with fdx (Final Draft XML), osf, 
 
 ## Programming languages
 
-- Go >= 1.27.4
+- Go >= 1.27.5
 
 
 
 
 ## Software Requirements
 
-- Go >= 1.27.4
-- github.com/rsdoiel/fountain >= 1.0.4
-- github.com/rsdoiel/fdx >= 1.0.5
-- github.com/rsdoiel/osf >= 0.0.10
+- Go >= 1.27.5
+- github.com/rsdoiel/fountain >= 1.0.6
+- github.com/rsdoiel/fdx >= 1.0.7
+- github.com/rsdoiel/osf >= 0.0.12
 
 
 ## Software Suggestions

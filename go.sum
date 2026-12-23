@@ -1,9 +1,9 @@
-github.com/rsdoiel/fdx v1.0.6 h1:tl4y3uUIqBj5JLd/jGDTmwFPWKEZMboVuzUex+x+AKY=
-github.com/rsdoiel/fdx v1.0.6/go.mod h1:/a5CAzpcsleK05wN4PXqcMAcyMPmaY/HStOPk8xaikU=
-github.com/rsdoiel/fountain v1.0.5 h1:vkCkaYB+fl2+aH+JzdlXm63cFHa+GbtlvzcHaja9oPU=
-github.com/rsdoiel/fountain v1.0.5/go.mod h1:qkYUtDgmynNKV2VBbeLOBurXM7JfnqRuZ3rqTW9jScA=
-github.com/rsdoiel/osf v0.0.11 h1:xmLnShgIAdFvw2tO2ddF0QmBPhZm3XukOeBeH2uTqic=
-github.com/rsdoiel/osf v0.0.11/go.mod h1:AAJlrfN75GKxBQqEg/OBmUzDFvttO4nI2wU54DCm0oo=
+github.com/rsdoiel/fdx v1.0.7 h1:GaBXxWfu0jideSCTFekbauEg2FP86kTkDRuCZUtCx1c=
+github.com/rsdoiel/fdx v1.0.7/go.mod h1:MX/O5aGnVeiOLpheBk6itRnEjL3Kno0U7dvi578Ide4=
+github.com/rsdoiel/fountain v1.0.6 h1:uJISa/cILdX22XgQbbCTRTBBM6MjWizwkVNHcDTs/Jw=
+github.com/rsdoiel/fountain v1.0.6/go.mod h1:1YNGvrLm9KD6GaogXsoKWdB7Dl9cO8CmT61wkErId4I=
+github.com/rsdoiel/osf v0.0.12 h1:HL9fJHBfwAr9KnG+njM294UKKbh9us+vKxp0MsG6KMg=
+github.com/rsdoiel/osf v0.0.12/go.mod h1:ni+yobdKX8JYCatQcfMRFRlOLEiMXnJwm7W3hshmgWs=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405 h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=

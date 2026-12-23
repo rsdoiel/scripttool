@@ -52,11 +52,25 @@ format</h2>
 <em>screenplay.osf</em></p>
 <pre class="shell"><code>    scripttool fountain2osf screenplay.fountain screenplay.osf</code></pre>
 <h2 id="script-reports">Script Reports</h2>
-<p>NOTE: Currently only fountain documents are supported for reporting.
-Currently the character list report is implemented as a proof of
-concept.</p>
-<p>List the characters in <em>screenplay.fountain</em></p>
+<p>Reports read Fountain, Final Draft (<code>.fdx</code>), OSF and Fade
+In files, picked by the file’s extension. They write text, or CSV with
+<code>-csv</code> and JSON with <code>-json</code>.</p>
+<p>Each scene’s number, location, time of day, length and characters</p>
+<pre class="shell"><code>    scripttool scene screenplay.fountain</code></pre>
+<p>How often each location appears in scene headings</p>
+<pre class="shell"><code>    scripttool location -csv screenplay.fdx locations.csv</code></pre>
+<p>One character’s scenes and dialogue</p>
+<pre class="shell"><code>    scripttool character &quot;Mrs. Voss&quot; screenplay.fadein</code></pre>
+<p>Every speaking character with scenes, speeches, words and locations,
+treating two names as one</p>
+<pre class="shell"><code>    scripttool cast -alias &quot;TEX&#39;S VOICE=TEX&quot; screenplay.osf</code></pre>
+<p>Word, element, scene and character counts</p>
+<pre class="shell"><code>    scripttool statistics screenplay.fountain</code></pre>
+<p>The speaking characters, one per line</p>
 <pre class="shell"><code>    scripttool characters screenplay.fountain</code></pre>
+<p>Page lengths are estimates in eighths of a page. See <a
+href="scripttool-reports.7.html">the reports topic</a> for how they are
+worked out.</p>
 <h2 id="help">Help</h2>
 <p><code>scripttool help</code> prints the manual.
 <code>scripttool help index</code> lists the help topics and
@@ -69,7 +83,7 @@ href="https://github.com/rsdoiel/scripttool/releases">GitHub</a>, or see
 <a href="INSTALL.html">INSTALL.md</a>, which also covers installing from
 source.</p>
 <h2 id="build-and-test">Build and test</h2>
-<p>You need Go 1.27.4 or later. Pandoc and GNU Make are only needed for
+<p>You need Go 1.27.5 or later. Pandoc and GNU Make are only needed for
 the man page and the website, and <code>cmt</code> (CMTools) only to
 regenerate <code>version.go</code>, <code>about.md</code> and
 <code>CITATION.cff</code> from <code>codemeta.json</code>.</p>

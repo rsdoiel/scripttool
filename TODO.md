@@ -83,5 +83,5 @@ To match the workspace standard (knowledge and opml are the models; Go 1.27.3 ac
 ## Reports (2026-12-23)
 
 - [x] `scene`, `location`, `character`, `cast` and `statistics` verbs; `characters` keeps multi word names, which it dropped before.
-- [ ] Release **fountain** 1.0.6, **fdx** 1.0.7 and **osf** 0.0.12 first, then require them in go.mod: the reports do not build against fountain 1.0.5.
+- [x] Require the released **fountain** 1.0.6, **fdx** 1.0.7 and **osf** 0.0.12 (done 2026-12-23).
 - [ ] Compare estimated page lengths with Final Draft or Fade In.
