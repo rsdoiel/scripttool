@@ -8,9 +8,10 @@ Action Items
 Bugs
 ----
 
-- [ ] fountain parser is miss-identifying some elements as character when they are things like scene headings. This should up in JSON output and characters report, see testdata/sample-07.fountain for example of bug
+- [x] fountain parser is miss-identifying some elements as character when they are things like scene headings. This should up in JSON output and characters report, see testdata/sample-07.fountain for example of bug
     - `scripttool fountain2json testdata/sample-07.fountain`
     - `scripttool characters testdata/sample-07.fountain`
+    + Checked 2026-12-23 with the unreleased fountain 1.0.6: `characters testdata/sample-07.fountain` lists 29 names and no headings. Needs fountain 1.0.6 in go.mod.
 
 
 Next
