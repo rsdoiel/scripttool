@@ -379,8 +379,8 @@ func (script *Script) finish(numbered bool) {
 
 /** toFountain reads a screenplay as Fountain text, choosing the format by the
  * file name's extension: .fdx, .osf, .fadein, anything else is Fountain.
- * Title pages of the other formats are left out: they have no Fountain keys,
- * so they would read as script.
+ * Title pages of the other formats are left out: a report reads only the
+ * script.
  */
 func toFountain(name string, in io.Reader) ([]byte, error) {
 	var buf bytes.Buffer
