@@ -23,15 +23,43 @@
 <p>Begun with v0.0.14; earlier releases are in
 <code>release-notes.md</code> and the <code>releaseNotes</code> of their
 tags in <code>codemeta.json</code>.</p>
-<h2 id="v0.0.14-2026-11-28">v0.0.14 — 2026-11-28</h2>
+<h2 id="v0.0.16-2026-12-23">v0.0.16 — 2026-12-23</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>scene</code>, <code>location</code>, <code>character</code>,
+<code>cast</code> and <code>statistics</code> verbs. They read Fountain,
+FDX, OSF and Fade In, write text, <code>-csv</code> or
+<code>-json</code>, and take <code>-alias FROM=TO</code>.
+<code>help reports</code> describes them.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>characters</code> dropped names of more than one word, such as
+<code>MRS. VOSS</code>.</li>
+</ul>
 <h3 id="changed">Changed</h3>
+<ul>
+<li><code>characters</code> reads every input format, like the
+reports.</li>
+<li>Requires fountain v1.0.6, fdx v1.0.7 and osf v0.0.12. Some scripts
+are now read differently (title page, transitions, scene headings,
+dialogue), and the conversions write different output; see their change
+logs. <code>fountain2html</code> leaves boneyard text out.</li>
+<li>Go 1.27.5 is the minimum version (was 1.27.4).</li>
+</ul>
+<h2 id="v0.0.15-2026-12-05">v0.0.15 — 2026-12-05</h2>
+<ul>
+<li>Updated to the latest released fountain, fdx and osf.</li>
+</ul>
+<h2 id="v0.0.14-2026-11-28">v0.0.14 — 2026-11-28</h2>
+<h3 id="changed-1">Changed</h3>
 <ul>
 <li><strong>The documentation website is published for the Markdown
 web</strong>, as opml, cmarkfind and cmarkbrowser are.
 <code>website.mak</code> lists the pages by name
 (<code>PAGE_ORDER</code>) and builds an HTML page beside each Markdown
 page with a
-<code>&lt;link rel="alternate" type="text/markdown"&gt;</code> to its
+<code>&lt;link rel="alternate"   type="text/markdown"&gt;</code> to its
 Markdown, <code>index.md</code> (a copy of <code>README.md</code>, the
 page a BonBon browser asks for) and <code>/.well-known/toc.opml</code>,
 written by the new <code>toc.bash</code>; <code>.nojekyll</code> keeps

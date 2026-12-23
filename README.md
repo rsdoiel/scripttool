@@ -69,13 +69,45 @@ Convert from *screenplay.fountain* to *screenplay.osf*
 Script Reports
 --------------
 
-NOTE: Currently only fountain documents are supported for reporting. Currently the character list report is implemented as a proof of concept.
+Reports read Fountain, Final Draft (`.fdx`), OSF and Fade In files, picked by the file's extension. They write text, or CSV with `-csv` and JSON with `-json`.
 
-List the characters in *screenplay.fountain*
+Each scene's number, location, time of day, length and characters
+
+~~~shell
+    scripttool scene screenplay.fountain
+~~~
+
+How often each location appears in scene headings
+
+~~~shell
+    scripttool location -csv screenplay.fdx locations.csv
+~~~
+
+One character's scenes and dialogue
+
+~~~shell
+    scripttool character "Mrs. Voss" screenplay.fadein
+~~~
+
+Every speaking character with scenes, speeches, words and locations, treating two names as one
+
+~~~shell
+    scripttool cast -alias "TEX'S VOICE=TEX" screenplay.osf
+~~~
+
+Word, element, scene and character counts
+
+~~~shell
+    scripttool statistics screenplay.fountain
+~~~
+
+The speaking characters, one per line
 
 ~~~shell
     scripttool characters screenplay.fountain
 ~~~
+
+Page lengths are estimates in eighths of a page. See [the reports topic](scripttool-reports.7.md) for how they are worked out.
 
 
 Help
@@ -91,7 +123,7 @@ Get a release from [GitHub](https://github.com/rsdoiel/scripttool/releases), or 
 Build and test
 --------------
 
-You need Go 1.27.4 or later. Pandoc and GNU Make are only needed for the man page and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
+You need Go 1.27.5 or later. Pandoc and GNU Make are only needed for the man page and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
 
 ~~~shell
 make          # build scripttool into bin/ and the man page into man/

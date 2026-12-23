@@ -2,6 +2,26 @@
 
 Begun with v0.0.14; earlier releases are in `release-notes.md` and the `releaseNotes` of their tags in `codemeta.json`.
 
+## v0.0.16 — 2026-12-23
+
+### Added
+
+- `scene`, `location`, `character`, `cast` and `statistics` verbs. They read Fountain, FDX, OSF and Fade In, write text, `-csv` or `-json`, and take `-alias FROM=TO`. `help reports` describes them.
+
+### Fixed
+
+- `characters` dropped names of more than one word, such as `MRS. VOSS`.
+
+### Changed
+
+- `characters` reads every input format, like the reports.
+- Requires fountain v1.0.6, fdx v1.0.7 and osf v0.0.12. Some scripts are now read differently (title page, transitions, scene headings, dialogue), and the conversions write different output; see their change logs. `fountain2html` leaves boneyard text out.
+- Go 1.27.5 is the minimum version (was 1.27.4).
+
+## v0.0.15 — 2026-12-05
+
+- Updated to the latest released fountain, fdx and osf.
+
 ## v0.0.14 — 2026-11-28
 
 ### Changed

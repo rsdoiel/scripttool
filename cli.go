@@ -26,6 +26,7 @@ func FmtCliHelp(appName string, verb string) string {
 // The exit codes of every command line tool in the workspace (DR-0003).
 const (
 	ExitOK         = 0
+	ExitNotFound   = 1
 	ExitUsage      = 2
 	ExitData       = 65
 	ExitNoInput    = 66
@@ -136,6 +137,9 @@ func toFadeIn(fn func(io.Reader, string) error) converter {
 type verbSpec struct {
 	needsInputName, needsOutputName bool
 	run                             converter
+	// report verbs take any screenplay format and the -json, -csv and
+	// -alias options.
+	report bool
 }
 
 var verbs = map[string]verbSpec{
@@ -162,11 +166,26 @@ var verbs = map[string]verbSpec{
 	"fountain2fountain": {run: fromIn(FountainToFountain)},
 	"fountainfmt":       {run: fromIn(FountainFmt)},
 	"fountain2html":     {run: fromIn(FountainToHTML)},
-	"characters": {run: func(in io.Reader, out io.Writer, _, _ string, alpha bool) error {
-		//FIXME: add detection of file type, convert to fountain then
-		// run report.
-		return CharacterList(in, out, alpha)
-	}},
+	"characters":        {report: true},
+	"scene":             {report: true},
+	"location":          {report: true},
+	"character":         {report: true},
+	"cast":              {report: true},
+	"statistics":        {report: true},
+}
+
+// aliasFlag collects repeated -alias FROM=TO options.
+type aliasFlag map[string]string
+
+func (a aliasFlag) String() string { return "" }
+
+func (a aliasFlag) Set(value string) error {
+	from, to, ok := strings.Cut(value, "=")
+	if !ok || strings.TrimSpace(from) == "" || strings.TrimSpace(to) == "" {
+		return errors.New("-alias is written FROM=TO")
+	}
+	a[from] = to
+	return nil
 }
 
 /** RunScripttool runs one scripttool verb. args is the whole command line,
@@ -197,6 +216,13 @@ func RunScripttool(in *os.File, out *os.File, eout *os.File, args []string) erro
 		inputFName  string
 		outputFName string
 		alphaSort   bool
+		asJSON      bool
+		asCSV       bool
+	)
+	aliases := aliasFlag{}
+
+	var (
+		character string
 	)
 
 	appName := path.Base(args[0])
@@ -222,6 +248,9 @@ func RunScripttool(in *os.File, out *os.File, eout *os.File, args []string) erro
 	flagSet.BoolVar(&fountain.LinkCSS, "link-css", false, "include CSS link")
 	flagSet.BoolVar(&fountain.PrettyPrint, "pretty", false, "prety print output")
 	flagSet.BoolVar(&alphaSort, "alpha", false, "sort a character list alpha betically versus order of appearence")
+	flagSet.BoolVar(&asJSON, "json", false, "report as JSON")
+	flagSet.BoolVar(&asCSV, "csv", false, "report as CSV")
+	flagSet.Var(aliases, "alias", "report the name FROM as TO, given as FROM=TO; repeatable")
 	if err := flagSet.Parse(args[2:]); err != nil {
 		return fmt.Errorf("%w: %s: %v, run '%s help %s'", ErrUsage, verb, err, appName, verb)
 	}
@@ -237,8 +266,25 @@ func RunScripttool(in *os.File, out *os.File, eout *os.File, args []string) erro
 	}
 
 	if showHelp {
+		if spec.report {
+			return RunHelp(out, appName, []string{"reports"})
+		}
 		fmt.Fprintln(out, FmtCliHelp(appName, verb))
 		return nil
+	}
+	switch {
+	case asJSON && asCSV:
+		return fmt.Errorf("%w: %s: choose -json or -csv, not both", ErrUsage, verb)
+	case !spec.report && (asJSON || asCSV || len(aliases) > 0):
+		return fmt.Errorf("%w: %s does not take -json, -csv or -alias", ErrUsage, verb)
+	case verb == "characters" && (asJSON || asCSV):
+		return fmt.Errorf("%w: characters is a plain list, use cast for -json or -csv", ErrUsage)
+	}
+	if verb == "character" {
+		if len(args) == 0 {
+			return fmt.Errorf("%w: character needs a name, run '%s help reports'", ErrUsage, appName)
+		}
+		character, args = args[0], args[1:]
 	}
 
 	if len(args) > 2 {
@@ -262,7 +308,7 @@ func RunScripttool(in *os.File, out *os.File, eout *os.File, args []string) erro
 
 	// Open the input, a named file or standard input.
 	var src io.Reader = in
-	if namedIn {
+	if namedIn && !(spec.report && strings.HasSuffix(strings.ToLower(inputFName), ".fadein")) {
 		f, err := os.Open(inputFName)
 		if err != nil {
 			return &ExitError{Code: classifyOpen(err), Err: err}
@@ -274,9 +320,34 @@ func RunScripttool(in *os.File, out *os.File, eout *os.File, args []string) erro
 
 	// Convert into memory; the output file is created only when that worked.
 	var buf bytes.Buffer
-	if err := spec.run(rr, &buf, inputFName, outputFName, alphaSort); err != nil {
-		var pe *fs.PathError
+	var err error
+	if spec.report {
+		opts := ReportOptions{Character: character, Alpha: alphaSort}
 		switch {
+		case asJSON:
+			opts.Format = "json"
+		case asCSV:
+			opts.Format = "csv"
+		}
+		var script *Script
+		if script, err = LoadScript(inputFName, rr, aliases); err == nil {
+			if verb == "characters" {
+				err = writeNames(&buf, script, alphaSort)
+			} else {
+				err = Report(&buf, script, verb, opts)
+			}
+		}
+	} else {
+		err = spec.run(rr, &buf, inputFName, outputFName, alphaSort)
+	}
+	if err != nil {
+		var pe *fs.PathError
+		var ee *ExitError
+		switch {
+		case errors.As(err, &ee):
+			return ee
+		case errors.Is(err, fs.ErrNotExist) && spec.report:
+			return &ExitError{Code: ExitNoInput, Err: err}
 		case rr.err != nil:
 			return &ExitError{Code: ExitIO, Err: rr.err}
 		case spec.needsOutputName && errors.As(err, &pe) && pe.Path == outputFName:

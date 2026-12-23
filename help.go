@@ -237,19 +237,110 @@ author: R. S. Doiel
 
 # SYNOPSIS
 
-{app_name} characters [-alpha] [INPUT_FILENAME]
+{app_name} characters [-alpha] [-alias FROM=TO] [INPUT_FILENAME]
 
 # DESCRIPTION
 
-Parses the Fountain document and counts the references to each character
-in its elements. The list is in order of appearance; -alpha sorts it
-alphabetically instead. The input must be Fountain.
+Lists the speaking characters, one per line, in order of first appearance;
+-alpha sorts them by name instead. The input format follows the file name,
+as for the other reports; see the reports topic.
 
 # EXAMPLES
 
 ~~~shell
     {app_name} characters screenplay.fountain
     {app_name} characters -alpha screenplay.fountain
+~~~
+`},
+	{"reports", "report on scenes, locations, characters and counts", `---
+title: {app_name}-reports
+section: 7
+header: user manual
+footer: "{app_name} {version}"
+author: R. S. Doiel
+---
+
+# NAME
+
+{app_name}-reports - report on a screenplay
+
+# SYNOPSIS
+
+{app_name} scene [OPTIONS] [INPUT_FILENAME]
+
+{app_name} location [OPTIONS] [INPUT_FILENAME]
+
+{app_name} character [OPTIONS] NAME [INPUT_FILENAME]
+
+{app_name} cast [OPTIONS] [INPUT_FILENAME]
+
+{app_name} statistics [OPTIONS] [INPUT_FILENAME]
+
+# DESCRIPTION
+
+The input format follows the file name: .fdx, .osf or .fadein, and Fountain
+for anything else, including standard input.
+
+scene
+: each scene's number, interior or exterior, location, time of day, length
+  and characters
+
+location
+: each location and how often it appears in scene headings
+
+character
+: one character's scenes and dialogue
+
+cast
+: every speaking character with scenes, speeches, words and locations
+
+statistics
+: word, element, scene and character counts
+
+Scene numbers are the script's own. In a script with some numbers an
+unnumbered scene shows "-"; a script with none is counted from 1.
+
+Character names ignore case and extensions such as (V.O.) and (CONT'D).
+Different names stay different unless joined with -alias. A character is
+listed for a scene when they speak in it, or when they are named in its
+action and speak elsewhere in the script.
+
+Page lengths are estimates in eighths of a page: 55 lines to a page, action
+wrapped at 60 characters, dialogue at 35 and parentheticals at 25.
+
+# OPTIONS
+
+-json
+: write JSON
+
+-csv
+: write CSV; for character, one row for each speech
+
+-alias FROM=TO
+: report the name FROM as TO; may be repeated
+
+-alpha
+: order by name (location, cast and characters)
+
+-i FILENAME
+: input filename
+
+-o FILENAME
+: output filename
+
+# EXIT STATUS
+
+0 on success, 1 when the named character is not in the script, 2 for a
+command line mistake, 65 for input that can not be read as its format, 66
+for a missing input file.
+
+# EXAMPLES
+
+~~~shell
+    {app_name} scene screenplay.fountain
+    {app_name} location -csv screenplay.fdx locations.csv
+    {app_name} character "Mrs. Voss" screenplay.fadein
+    {app_name} cast -alias "TEX'S VOICE=TEX" screenplay.osf
 ~~~
 `},
 	{"options", "options that follow a verb", `---
